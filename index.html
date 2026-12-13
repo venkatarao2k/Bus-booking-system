@@ -1,0 +1,982 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoBus - Your Journey Starts Here</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+    --primary: #e63946;
+    --dark: #14213d;
+    --light: #f5f7fb;
+    --muted: #64748b;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.login-btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.hero {
+    background:
+        linear-gradient(110deg, #101d36f5, #243d69d9),
+        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    padding: 90px 7% 110px;
+    color: white;
+    text-align: center;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: #ff7079;
+}
+
+.hero p {
+    color: #d4deed;
+    margin: 20px 0 40px;
+    font-size: 17px;
+}
+
+.search-box {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 20px 50px #00000030;
+    color: var(--dark);
+}
+
+.field {
+    flex: 1;
+    text-align: left;
+    padding: 10px 14px;
+    min-width: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: white;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.swap {
+    background: #fff0f1;
+    color: var(--primary);
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.search-btn {
+    background: var(--primary);
+    color: white;
+    padding: 23px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.search-btn:hover,
+.login-btn:hover {
+    background: #c92c39;
+}
+
+.trust-bar {
+    background: white;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 30px 7%;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.trust-bar h2 {
+    font-size: 27px;
+    color: var(--primary);
+}
+
+.trust-bar p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+section {
+    padding: 55px 7%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 30px;
+    letter-spacing: -0.7px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.offers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.offer {
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.offer::after {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 30px solid #ffffff15;
+    border-radius: 50%;
+    right: -65px;
+    top: -60px;
+    pointer-events: none;
+}
+
+.offer:nth-child(1) {
+    background: linear-gradient(135deg, #b91c1c, #f87171);
+}
+
+.offer:nth-child(2) {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+}
+
+.offer:nth-child(3) {
+    background: linear-gradient(135deg, #065f46, #10b981);
+}
+
+.offer small {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.offer h2 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.offer p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.coupon {
+    border: 1px dashed #ffffffaa;
+    background: #ffffff20;
+    padding: 9px 15px;
+    border-radius: 7px;
+    color: white;
+    font-weight: 700;
+}
+
+.routes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.route-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.route-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #14213d12;
+}
+
+.route-image {
+    height: 150px;
+    background: linear-gradient(135deg, #14213d, #385b87);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+}
+
+.route-card:nth-child(2) .route-image {
+    background: linear-gradient(135deg, #064e3b, #34a88a);
+}
+
+.route-card:nth-child(3) .route-image {
+    background: linear-gradient(135deg, #7c2d12, #e88b51);
+}
+
+.route-content {
+    padding: 22px;
+}
+
+.route-content h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.route-content p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.route-bottom {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price small {
+    color: var(--muted);
+    font-size: 11px;
+    display: block;
+}
+
+.price strong {
+    font-size: 24px;
+}
+
+.book-btn {
+    background: #fff0f1;
+    color: var(--primary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.book-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#results {
+    display: none;
+}
+
+.bus-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.bus-result p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.rating {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+footer {
+    background: #101d36;
+    color: white;
+    padding: 45px 7% 25px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+footer p, footer a {
+    color: #a8b5cb;
+    font-size: 14px;
+    line-height: 2;
+    text-decoration: none;
+}
+
+footer a {
+    display: block;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+dialog {
+    margin: auto;
+    border: none;
+    border-radius: 18px;
+    padding: 30px;
+    width: min(400px, 90%);
+    color: var(--dark);
+}
+
+dialog::backdrop {
+    background: #101d3699;
+    backdrop-filter: blur(4px);
+}
+
+dialog input {
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+dialog p {
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+.close-btn {
+    float: right;
+    background: transparent;
+    font-size: 23px;
+}
+
+@media (max-width: 900px) {
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .field {
+        flex: 1 1 35%;
+    }
+
+    .search-btn {
+        flex: 1;
+    }
+
+    .offers, .routes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links a {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 55px 5%;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .field, .search-btn {
+        width: 100%;
+    }
+
+    .swap {
+        transform: rotate(90deg);
+    }
+
+    .offers, .routes, .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .bus-result {
+        flex-wrap: wrap;
+    }
+
+    section {
+        padding: 35px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🚌 Go<span>Bus</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#routes">Bus Tickets</a>
+        <a href="#offers">Offers</a>
+        <a href="#support">Support</a>
+        <button class="login-btn"
+            onclick="document.getElementById('login').showModal()">
+            Login / Sign Up
+        </button>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="hero-tag">
+        ✨ A smarter way to travel
+    </div>
+
+    <h1>Your Journey.<br>
+        <span>Our Responsibility.</span>
+    </h1>
+
+    <p>Discover affordable bus tickets and travel comfortably across India.</p>
+
+    <form class="search-box" id="searchForm">
+
+        <div class="field">
+            <label for="from">📍 FROM</label>
+            <select id="from" required>
+                <option value="">Departure city</option>
+                <option>Chennai</option>
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+                <option>Vijayawada</option>
+                <option>Ongole</option>
+                <option>Tirupati</option>
+                <option>Coimbatore</option>
+                <option>Visakhapatnam</option>
+            </select>
+        </div>
+
+        <button type="button" class="swap"
+            onclick="swapCities()" aria-label="Swap cities">⇄</button>
+
+        <div class="field">
+            <label for="to">📍 TO</label>
+            <select id="to" required>
+                <option value="">Destination city</option>
+                <option>Chennai</option>
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+                <option>Vijayawada</option>
+                <option>Ongole</option>
+                <option>Tirupati</option>
+                <option>Coimbatore</option>
+                <option>Visakhapatnam</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="date">📅 JOURNEY DATE</label>
+            <input type="date" id="date" required>
+        </div>
+
+        <button class="search-btn" type="submit">
+            Search Buses →
+        </button>
+
+    </form>
+</header>
+
+<div class="trust-bar">
+    <div>
+        <h2>2,500+</h2>
+        <p>Bus Operators</p>
+    </div>
+    <div>
+        <h2>50,000+</h2>
+        <p>Travel Routes</p>
+    </div>
+    <div>
+        <h2>1M+</h2>
+        <p>Happy Travellers</p>
+    </div>
+    <div>
+        <h2>24/7</h2>
+        <p>Customer Support</p>
+    </div>
+</div>
+
+<section id="results">
+    <div class="section-label">AVAILABLE BUSES</div>
+    <h2 class="section-title" id="resultTitle"></h2>
+    <p class="subtitle">Sample bus availability and fares</p>
+    <div id="busList"></div>
+</section>
+
+<section id="offers">
+    <div class="section-label">EXCLUSIVE DEALS</div>
+    <h2 class="section-title">Travel More. Spend Less.</h2>
+    <p class="subtitle">Grab exciting offers on your next journey.</p>
+
+    <div class="offers">
+
+        <div class="offer">
+            <small>FIRST BOOKING</small>
+            <h2>Get ₹200 OFF</h2>
+            <p>Make your first journey extra special.</p>
+            <button class="coupon"
+                onclick="copyCoupon(this, 'FIRST200')">
+                FIRST200 ⧉
+            </button>
+        </div>
+
+        <div class="offer">
+            <small>WEEKEND SPECIAL</small>
+            <h2>Flat 15% OFF</h2>
+            <p>Your weekend getaway starts here.</p>
+            <button class="coupon"
+                onclick="copyCoupon(this, 'WEEKEND15')">
+                WEEKEND15 ⧉
+            </button>
+        </div>
+
+        <div class="offer">
+            <small>FESTIVAL OFFER</small>
+            <h2>Save ₹300</h2>
+            <p>Celebrate with your loved ones.</p>
+            <button class="coupon"
+                onclick="copyCoupon(this, 'FEST300')">
+                FEST300 ⧉
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section id="routes">
+    <div class="section-label">EXPLORE INDIA</div>
+    <h2 class="section-title">Popular Bus Routes</h2>
+    <p class="subtitle">Discover our most popular travel destinations.</p>
+
+    <div class="routes">
+
+        <div class="route-card">
+            <div class="route-image">🏙️</div>
+            <div class="route-content">
+                <h3>Chennai → Bangalore</h3>
+                <p>AC Sleeper • Daily services</p>
+                <div class="route-bottom">
+                    <div class="price">
+                        <small>Starting from</small>
+                        <strong>₹499</strong>
+                    </div>
+                    <button class="book-btn"
+                        onclick="selectRoute('Chennai','Bangalore')">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-image">🌆</div>
+            <div class="route-content">
+                <h3>Hyderabad → Vijayawada</h3>
+                <p>AC Seater • Daily services</p>
+                <div class="route-bottom">
+                    <div class="price">
+                        <small>Starting from</small>
+                        <strong>₹399</strong>
+                    </div>
+                    <button class="book-btn"
+                        onclick="selectRoute('Hyderabad','Vijayawada')">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-image">🌄</div>
+            <div class="route-content">
+                <h3>Chennai → Ongole</h3>
+                <p>AC Sleeper • Daily services</p>
+                <div class="route-bottom">
+                    <div class="price">
+                        <small>Starting from</small>
+                        <strong>₹599</strong>
+                    </div>
+                    <button class="book-btn"
+                        onclick="selectRoute('Chennai','Ongole')">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-label">THE GOBUS EXPERIENCE</div>
+    <h2 class="section-title">Why Choose GoBus?</h2>
+    <p class="subtitle">Everything you need for a comfortable journey.</p>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <h3>Safe & Secure</h3>
+            <p>Secure payments and verified bus operators.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💳</div>
+            <h3>Best Prices</h3>
+            <p>Affordable fares and exclusive travel discounts.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h3>Easy Booking</h3>
+            <p>Book your bus tickets in just a few clicks.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎧</div>
+            <h3>24/7 Support</h3>
+            <p>Dedicated assistance throughout your journey.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer id="support">
+    <div class="footer-content">
+        <div>
+            <h2 class="logo">🚌 Go<span>Bus</span></h2>
+            <p>Your trusted travel companion. Making every journey simple, comfortable and affordable.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#routes">Book Tickets</a>
+            <a href="#offers">Special Offers</a>
+        </div>
+
+        <div>
+            <h3>Customer Support</h3>
+            <p>support@gobus.example</p>
+            <p>Available 24/7</p>
+        </div>
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 GoBus. All rights reserved.</p>
+        <p>Demonstration website • Sample fares and offers</p>
+    </div>
+</footer>
+
+<dialog id="login">
+    <button class="close-btn"
+        onclick="this.parentElement.close()">×</button>
+
+    <h2>Welcome to GoBus</h2>
+    <p>Enter your mobile number to continue.</p>
+
+    <form id="loginForm">
+        <input type="tel" placeholder="Enter mobile number"
+            pattern="[0-9]{10}" required>
+        <button class="login-btn" type="submit">
+            Continue
+        </button>
+    </form>
+</dialog>
+
+<dialog id="booking">
+    <button class="close-btn"
+        onclick="this.parentElement.close()">×</button>
+    <h2>Booking Details</h2>
+    <p id="bookingDetails"></p>
+    <p>This is a demo booking. No payment is required.</p>
+</dialog>
+
+<script>
+const from = document.getElementById('from');
+const to = document.getElementById('to');
+const date = document.getElementById('date');
+
+const today = new Date();
+const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split('T')[0];
+
+date.min = localDate;
+date.value = localDate;
+
+function swapCities() {
+    [from.value, to.value] = [to.value, from.value];
+}
+
+function selectRoute(source, destination) {
+    from.value = source;
+    to.value = destination;
+    document.getElementById('home').scrollIntoView();
+    date.focus();
+}
+
+async function copyCoupon(button, code) {
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'Copied ✓';
+        setTimeout(() => {
+            button.textContent = code + ' ⧉';
+        }, 2000);
+    } catch {
+        alert('Coupon code: ' + code);
+    }
+}
+
+const buses = [
+    {
+        name: 'GoBus Express',
+        type: 'AC Sleeper (2+1)',
+        time: '21:00',
+        price: 699,
+        rating: '4.8',
+        seats: 12
+    },
+    {
+        name: 'Royal Night Travels',
+        type: 'AC Volvo Multi-Axle',
+        time: '22:30',
+        price: 899,
+        rating: '4.6',
+        seats: 8
+    },
+    {
+        name: 'CityLink Travels',
+        type: 'Non-AC Seater',
+        time: '18:00',
+        price: 449,
+        rating: '4.3',
+        seats: 18
+    }
+];
+
+document.getElementById('searchForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    if (from.value === to.value) {
+        alert('Source and destination must be different.');
+        return;
+    }
+
+    document.getElementById('resultTitle').textContent =
+        from.value + ' → ' + to.value;
+
+    const busList = document.getElementById('busList');
+
+    busList.innerHTML = buses.map((bus, index) => `
+        <div class="bus-result">
+            <div>
+                <h3>${bus.name}</h3>
+                <p>${bus.type}</p>
+                <p>${bus.seats} seats available</p>
+            </div>
+            <div>
+                <strong>${bus.time}</strong>
+                <p>Departure</p>
+            </div>
+            <span class="rating">★ ${bus.rating}</span>
+            <div class="price">
+                <small>Per passenger</small>
+                <strong>₹${bus.price}</strong>
+            </div>
+            <button class="book-btn"
+                onclick="bookBus(${index})">
+                Select Bus
+            </button>
+        </div>
+    `).join('');
+
+    const results = document.getElementById('results');
+    results.style.display = 'block';
+    results.scrollIntoView({ behavior: 'smooth' });
+});
+
+function bookBus(index) {
+    const bus = buses[index];
+
+    document.getElementById('bookingDetails').textContent =
+        `${bus.name} | ${from.value} to ${to.value} | ` +
+        `${date.value} | Departure: ${bus.time} | ₹${bus.price}`;
+
+    document.getElementById('booking').showModal();
+}
+
+document.getElementById('loginForm')
+.addEventListener('submit', function(event) {
+    event.preventDefault();
+    alert('Demo login. Connect an authentication API to enable OTP verification.');
+});
+</script>
+
+</body>
+</html>
