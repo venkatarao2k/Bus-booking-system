@@ -3,4 +3,4 @@ MAINTAINER  Venkata Rao
 LABEL This is Bus booking Platform
 EXPOSE 80
 WORKDIR /Venkat/Devops/
-COPY index.html /var/share/html/
+COPY index.html /usr/share/nginx/html/
